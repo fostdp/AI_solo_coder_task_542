@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>潮汐力模拟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🌍 潮汐力模拟游戏 🌙</h1>
+            <div class="score-display">
+                <span>得分: <strong id="score">0</strong></span>
+                <span>能量: <strong id="energy">100</strong></span>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="simulationCanvas"></canvas>
+                <div class="target-indicator" id="targetIndicator">🎯 目标轨道</div>
+            </div>
+            
+            <div class="control-panel">
+                <div class="section">
+                    <h3>📡 放置卫星</h3>
+                    <div class="form-group">
+                        <label>初始轨道半径 (km):</label>
+                        <input type="range" id="orbitRadius" min="10000" max="150000" value="50000">
+                        <span id="orbitRadiusValue">50000</span>
+                    </div>
+                    <div class="form-group">
+                        <label>初始角度 (度):</label>
+                        <input type="range" id="orbitAngle" min="0" max="360" value="0">
+                        <span id="orbitAngleValue">0°</span>
+                    </div>
+                    <button id="placeSatellite" class="btn primary">🚀 发射卫星</button>
+                </div>
+                
+                <div class="section">
+                    <h3>⚙️ 模拟控制</h3>
+                    <div class="form-group">
+                        <label>时间倍率:</label>
+                        <input type="range" id="timeScale" min="1" max="100" value="10">
+                        <span id="timeScaleValue">10x</span>
+                    </div>
+                    <div class="button-group">
+                        <button id="pauseBtn" class="btn">⏸️ 暂停</button>
+                        <button id="resetBtn" class="btn">🔄 重置</button>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3>📊 卫星状态</h3>
+                    <div id="satelliteStatus" class="status-display">
+                        <p>暂无卫星</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3>🎯 目标轨道</h3>
+                    <div class="target-info">
+                        <p>半径: <strong>80000 km</strong></p>
+                        <p>偏心率: <strong>&lt; 0.1</strong></p>
+                        <p>保持时间: <strong>10秒</strong></p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3>💡 游戏说明</h3>
+                    <div class="instructions">
+                        <p>• 地球和月球的引力叠加产生潮汐力</p>
+                        <p>• 潮汐力会逐渐改变卫星轨道</p>
+                        <p>• 将卫星送入目标轨道并保持稳定即可得分</p>
+                        <p>• 轨道越接近目标，得分越高</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="physics.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
